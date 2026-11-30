@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# macOS
+.DS_Store
+
+# Model weights, checkpoints, and large data files
+*.pt
+*.pth
+*.npy
+*.npz
+*.zip
+*.jsonl
+*.csv
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk

@@ -1,0 +1,650 @@
+\documentclass[12pt,a4paper]{article}
+
+% ── Packages ──────────────────────────────────────────────────────────
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{times}
+\usepackage{setspace}
+\singlespacing
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,decorations.pathmorphing,calc,shapes.geometric,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xcolor}
+
+\definecolor{deepblue}{RGB}{0,51,102}
+\definecolor{lightgray}{RGB}{245,245,245}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=deepblue,
+    urlcolor=deepblue,
+    citecolor=deepblue,
+    pdftitle={Assignment-1: Atomic Elements and Atomic Clocks},
+    pdfauthor={Hitesh Indauliya}
+}
+
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+\titleformat{\subsubsection}{\normalsize\itshape}{}{0em}{}
+
+\setlength{\parindent}{0.5cm}
+\setlength{\parskip}{3pt}
+
+% =====================================================================
+\begin{document}
+
+% ── COVER PAGE ────────────────────────────────────────────────────────
+\thispagestyle{empty}
+\begin{center}
+\vspace*{3cm}
+{\huge \textbf{Assignment-1}}\\[0.8cm]
+{\LARGE Atomic Elements and Atomic Clocks}\\[2cm]
+\rule{0.6\textwidth}{0.5pt}\\[1.5cm]
+\begin{tabular}{rl}
+\textbf{Name:}        & Hitesh Indauliya \\[6pt]
+\textbf{Course:}      & PYL 7167/331 \\[6pt]
+\textbf{Assignment:}  & Assignment-1 \\[6pt]
+\textbf{Date:}        & \today \\
+\end{tabular}
+\vfill
+\rule{0.6\textwidth}{0.5pt}
+\end{center}
+\newpage
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\footnotesize Hitesh Indauliya -- PYL 7167/331}
+\cfoot{\thepage}
+
+% =====================================================================
+% ██████  PART A ██████████████████████████████████████████████████████
+% =====================================================================
+\begin{center}
+{\Large \textbf{Part A -- Four Element Essays}}
+\end{center}
+\vspace{0.3cm}
+
+% ─────────────────────────────────────────────────────────────────────
+%  1.  PHOSPHORUS
+% ─────────────────────────────────────────────────────────────────────
+\section{Phosphorus (\textit{Z}\,=\,15)}
+
+\subsection{Position in the Periodic Table and Electronic Structure}
+
+Phosphorus is a non-metallic element situated in \textbf{Group\,15} (pnictogens), \textbf{Period\,3} of the periodic table. Its ground-state electronic configuration is
+\[
+\text{[Ne]}\; 3s^{2}\,3p^{3}
+\]
+which, by Hund's rules, yields the spectroscopic ground-state term ${}^{4}S^{\circ}_{3/2}$. The half-filled $3p$ subshell confers extra stability (exchange energy stabilisation), which is reflected in a first ionisation energy of $\SI{10.487}{eV}$ -- noticeably higher than that of silicon ($\SI{8.15}{eV}$) or sulphur ($\SI{10.36}{eV}$), both of which lack the half-filled-shell advantage.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Property} & \textbf{Value} \\
+\midrule
+Atomic number & 15 \\
+Symbol & P \\
+Group / Period / Block & 15 / 3 / p \\
+Occurrence & Primordial (minerals: apatite, phosphorite) \\
+State at STP & Solid (white, red, black allotropes) \\
+Stable isotope & ${}^{31}$P (100\,\%) \\
+Key radioisotopes & ${}^{32}$P ($t_{1/2}=14.3$\,d, $\beta^{-}$); ${}^{33}$P ($t_{1/2}=25.3$\,d) \\
+Melting point & $\SI{44.15}{\celsius}$ (white P) \\
+Boiling point & $\SI{280.5}{\celsius}$ (white P) \\
+Covalent radius & $\SI{107}{pm}$ \\
+1st ionisation energy & $\SI{10.487}{eV}$ \\
+Ground-state term & ${}^{4}S^{\circ}_{3/2}$ \\
+Oxidation states & $-3,\;+3,\;+5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Physical Properties and Allotropy}
+
+Phosphorus is remarkable for its allotropy. \textbf{White phosphorus} (P$_4$ tetrahedra) is a waxy, highly reactive solid that spontaneously ignites in air -- a consequence of the strained $60^{\circ}$ bond angles in the P$_4$ cage. \textbf{Red phosphorus} is an amorphous polymeric form with a much higher thermal stability, while \textbf{black phosphorus} adopts a layered orthorhombic structure analogous to graphite, exhibiting a direct band gap of $\approx\SI{0.3}{eV}$ and attracting attention as a two-dimensional semiconductor.
+
+\subsection{Oxidation States and Chemical Character}
+
+The three $3p$ electrons and two $3s$ electrons can participate in bonding, leading to the common oxidation states of $-3$ (phosphides, PH$_3$), $+3$ (phosphorous acid, PCl$_3$) and $+5$ (phosphoric acid, phosphates). The stability of the $+5$ state arises from the availability of empty $3d$ orbitals for $sp^{3}d$ hybridisation, enabling five-coordinate geometries (e.g.\ PCl$_5$).
+
+\subsection{Spectral Lines}
+
+% ── Energy level diagram for P ──
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+    level/.style={thick, minimum width=2.2cm},
+    >=Stealth
+]
+  % Ground state
+  \draw[thick] (0,0) -- (2.5,0) node[right]{$3s^{2}3p^{3}\;{}^{4}S^{\circ}_{3/2}$};
+  % Excited state 1
+  \draw[thick] (0,4.5) -- (2.5,4.5) node[right]{$3s^{2}3p^{2}4s\;{}^{4}P_{5/2,3/2,1/2}$};
+  % Excited state 2
+  \draw[thick] (0,5.5) -- (2.5,5.5) node[right]{$3s^{2}3p^{2}3d\;{}^{4}D$};
+  % Transition arrows
+  \draw[->,red,thick] (1.25,4.5) -- (1.25,0.1) node[midway,left,black]{\footnotesize 213.6\,nm};
+  \draw[->,blue,thick] (1.8,5.5) -- (1.8,4.6) node[midway,right,black]{\footnotesize 253.6\,nm};
+  % Energy axis
+  \draw[->] (-0.8,-0.3) -- (-0.8,6) node[above]{\footnotesize Energy};
+\end{tikzpicture}
+\caption{Simplified energy-level diagram of neutral phosphorus showing two prominent UV transitions.}
+\end{figure}
+
+The strongest resonance line of P\,I appears at $\lambda = \SI{213.6}{nm}$ (UV), corresponding to the $3s^{2}3p^{3}\;{}^{4}S^{\circ}_{3/2} \rightarrow 3s^{2}3p^{2}({}^{3}P)4s\;{}^{4}P$ transition. A second important line near $\SI{253.6}{nm}$ involves the $3d$ level. These UV lines are widely used in inductively-coupled-plasma optical emission spectrometry (ICP-OES) for quantitative phosphorus analysis.
+
+\subsection{Discovery}
+
+Phosphorus was isolated in \textbf{1669} by the Hamburg alchemist \textbf{Hennig Brand}, who obtained it by distilling urine residues. It was the first element to be discovered through a purely chemical process, predating the periodic table by two centuries.
+
+\subsection{Applications}
+
+Phosphorus compounds are indispensable in agriculture (fertilisers: superphosphate, ammonium phosphate), biochemistry (ATP, DNA backbone), electronics (n-type doping of silicon via P$^{+}$ ion implantation), and safety (matches, flame retardants). The radioisotope ${}^{32}$P is a standard $\beta^{-}$ tracer in molecular biology, and the ${}^{31}$P nucleus (spin-$\tfrac{1}{2}$, 100\,\% natural abundance) is one of the most valuable NMR probes, with a chemical-shift range of $\sim\SI{700}{ppm}$ that sensitively reports on phosphorus bonding environments.
+
+\newpage
+% ─────────────────────────────────────────────────────────────────────
+%  2.  RHODIUM
+% ─────────────────────────────────────────────────────────────────────
+\section{Rhodium (\textit{Z}\,=\,45)}
+
+\subsection{Position and Electronic Configuration}
+
+Rhodium is a transition metal in \textbf{Group\,9}, \textbf{Period\,5}. Its ground-state configuration is
+\[
+\text{[Kr]}\; 4d^{8}\,5s^{1}
+\]
+rather than the naively expected $4d^{7}\,5s^{2}$. The promotion of one $5s$ electron into the $4d$ subshell lowers the total energy because the exchange stabilisation gained in the nearly-filled $4d^{8}$ shell outweighs the cost of depopulating the $5s$ orbital. The resulting spectroscopic ground term is ${}^{4}F_{9/2}$.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Property} & \textbf{Value} \\
+\midrule
+Atomic number & 45 \\
+Symbol & Rh \\
+Group / Period / Block & 9 / 5 / d \\
+Occurrence & Primordial (platinum-group ores) \\
+State at STP & Solid (silvery-white metal) \\
+Stable isotope & ${}^{103}$Rh (100\,\%) \\
+Key radioisotopes & ${}^{101}$Rh ($t_{1/2}=3.3$\,y); ${}^{99}$Rh ($t_{1/2}=16.1$\,d) \\
+Melting point & $\SI{1963}{\celsius}$ \\
+Boiling point & $\SI{3695}{\celsius}$ \\
+Metallic radius & $\SI{134}{pm}$ \\
+1st ionisation energy & $\SI{7.459}{eV}$ \\
+Ground-state term & ${}^{4}F_{9/2}$ \\
+Oxidation states & $+1,\;+2,\;+3,\;+4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Physical Properties}
+
+Rhodium is extremely hard (Mohs $\sim$6), has one of the highest reflectivities of any metal (>80\,\% across the visible spectrum), and is chemically inert -- it resists attack by all mineral acids, including \textit{aqua regia} at room temperature. These properties stem from the high cohesive energy of the $4d$ band and the compact FCC crystal structure ($a = \SI{3.803}{\angstrom}$).
+
+\subsection{Oxidation States}
+
+The most stable oxidation state is $+3$, in which Rh adopts a $4d^{6}$ configuration that is strongly stabilised by octahedral crystal-field splitting (low-spin $t_{2g}^{6}$, yielding a ${}^{1}A_{1g}$ ground term). The $+1$ state ($4d^{8}$, square-planar) is central to homogeneous catalysis -- Wilkinson's catalyst, RhCl(PPh$_3$)$_3$, catalyses olefin hydrogenation via oxidative addition/reductive elimination at Rh(I)/Rh(III).
+
+\subsection{Spectral Lines}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[thick] (0,0) -- (2.5,0) node[right]{$4d^{8}5s\;{}^{4}F_{9/2}$};
+  \draw[thick] (0,3.8) -- (2.5,3.8) node[right]{$4d^{8}5p\;{}^{4}G^{\circ}_{11/2}$};
+  \draw[thick] (0,4.6) -- (2.5,4.6) node[right]{$4d^{7}5s5p\;{}^{4}F^{\circ}$};
+  \draw[->,red,thick] (1.25,3.8) -- (1.25,0.1) node[midway,left,black]{\footnotesize 343.5\,nm};
+  \draw[->,blue,thick] (1.8,4.6) -- (1.8,0.1) node[midway,right,black]{\footnotesize 369.2\,nm};
+  \draw[->] (-0.8,-0.3) -- (-0.8,5.3) node[above]{\footnotesize Energy};
+\end{tikzpicture}
+\caption{Prominent Rh\,I emission lines used in analytical spectroscopy.}
+\end{figure}
+
+Strong emission lines of neutral rhodium appear at $\SI{343.5}{nm}$ and $\SI{369.2}{nm}$ (near-UV), arising from $5s \rightarrow 5p$ and $5s5p$ configuration transitions. These lines are routinely used in ICP-OES for trace-level Rh determination.
+
+\subsection{Discovery}
+
+Rhodium was discovered in \textbf{1803} by \textbf{William Hyde Wollaston} (London), who isolated it from crude platinum ore dissolved in \textit{aqua regia}. The name derives from the Greek \textit{rhodon} (rose), reflecting the rose-red colour of its chloride solutions.
+
+\subsection{Applications}
+
+\begin{itemize}[noitemsep]
+\item \textbf{Catalytic converters} -- the ``three-way'' Rh/Pt/Pd catalyst reduces NO$_x$ emissions.
+\item \textbf{Industrial catalysis} -- Monsanto/Cativa acetic-acid processes.
+\item \textbf{Optical coatings} -- high-reflectivity, tarnish-resistant mirrors.
+\item \textbf{Nuclear physics} -- ${}^{103}$Rh is used as a neutron-activation monitor in reactor dosimetry.
+\end{itemize}
+
+\newpage
+% ─────────────────────────────────────────────────────────────────────
+%  3.  RHENIUM
+% ─────────────────────────────────────────────────────────────────────
+\section{Rhenium (\textit{Z}\,=\,75)}
+
+\subsection{Position and Electronic Configuration}
+
+Rhenium is a third-row transition metal in \textbf{Group\,7}, \textbf{Period\,6}, positioned directly below manganese and technetium. Its ground-state electronic configuration is
+\[
+\text{[Xe]}\; 4f^{14}\,5d^{5}\,6s^{2}
+\]
+The half-filled $5d^{5}$ subshell (five unpaired electrons) yields the spectroscopic ground-state term ${}^{6}S_{5/2}$, a spherically symmetric state similar to that of manganese ($3d^{5}\,4s^{2}$, ${}^{6}S_{5/2}$). The extra stabilisation of the half-filled $d$ shell contributes to rhenium's remarkably high melting point.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Property} & \textbf{Value} \\
+\midrule
+Atomic number & 75 \\
+Symbol & Re \\
+Group / Period / Block & 7 / 6 / d \\
+Occurrence & Primordial (trace in molybdenite, Cu ores) \\
+State at STP & Solid (silvery-grey, dense metal) \\
+Stable isotopes & ${}^{185}$Re (37.4\,\%), ${}^{187}$Re (62.6\,\%) \\
+Key radioisotopes & ${}^{186}$Re ($t_{1/2}=3.72$\,d, $\beta^{-}$); ${}^{188}$Re ($t_{1/2}=17.0$\,h) \\
+Melting point & $\SI{3186}{\celsius}$ (3rd highest of all elements) \\
+Boiling point & $\SI{5590}{\celsius}$ \\
+Metallic radius & $\SI{137}{pm}$ \\
+1st ionisation energy & $\SI{7.834}{eV}$ \\
+Ground-state term & ${}^{6}S_{5/2}$ \\
+Oxidation states & $-1$ to $+7$ (most stable: $+4, +7$) \\
+Density & $\SI{21.02}{g\,cm^{-3}}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Physical Properties}
+
+Rhenium possesses the \textbf{third-highest melting point} ($\SI{3186}{\celsius}$) and \textbf{highest boiling point} ($\SI{5590}{\celsius}$) of any element, second only to tungsten and carbon (sublimation) respectively. These extreme thermal properties arise from the strong $d$--$d$ metallic bonding in its HCP crystal structure, amplified by the half-filled $5d$ band. Its density ($\SI{21.02}{g\,cm^{-3}}$) is the fourth-highest among naturally occurring elements.
+
+\subsection{Oxidation States}
+
+The wide range of oxidation states ($-1$ to $+7$) reflects the accessibility of all seven valence electrons. The $+7$ state (e.g.\ Re$_2$O$_7$, perrhenic acid HReO$_4$) is the most common, analogous to permanganate but more stable. The $+4$ state (ReO$_2$) is also prevalent, and rhenium forms the remarkable quadruple-bonded dimetal species $[\text{Re}_2\text{Cl}_8]^{2-}$, a landmark in inorganic chemistry.
+
+\subsection{Spectral Lines and Isotopes}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[thick] (0,0) -- (2.8,0) node[right]{$5d^{5}6s^{2}\;{}^{6}S_{5/2}$};
+  \draw[thick] (0,4.2) -- (2.8,4.2) node[right]{$5d^{5}6s6p\;{}^{6}P^{\circ}_{7/2}$};
+  \draw[thick] (0,5.0) -- (2.8,5.0) node[right]{$5d^{5}6s6p\;{}^{6}P^{\circ}_{5/2}$};
+  \draw[->,red,thick] (1.4,4.2) -- (1.4,0.1) node[midway,left,black]{\footnotesize 346.0\,nm};
+  \draw[->,blue,thick] (2.0,5.0) -- (2.0,0.1) node[midway,right,black]{\footnotesize 345.2\,nm};
+  \draw[->] (-0.8,-0.3) -- (-0.8,5.7) node[above]{\footnotesize Energy};
+\end{tikzpicture}
+\caption{Energy levels and principal emission lines of Re\,I.}
+\end{figure}
+
+The principal emission lines of Re\,I lie near $\SI{346.0}{nm}$ and $\SI{345.2}{nm}$, corresponding to $6s^{2} \rightarrow 6s\,6p$ transitions. The isotope ${}^{187}$Re undergoes $\beta^{-}$ decay to ${}^{187}$Os with $t_{1/2} = 4.12 \times 10^{10}$\,years -- one of the longest known half-lives -- providing a crucial Re--Os cosmochronometer for dating geological and meteoritic samples.
+
+\subsection{Discovery}
+
+Rhenium was the \textbf{last stable, naturally occurring element} to be discovered. In \textbf{1925}, \textbf{Walter Noddack}, \textbf{Ida Tacke} and \textbf{Otto Berg} identified it via X-ray spectroscopy of columbite and gadolinite at the Physikalisch-Technische Reichsanstalt in Berlin. The element was named after the river Rhine (\textit{Rhenus}).
+
+\subsection{Applications}
+
+\begin{itemize}[noitemsep]
+\item \textbf{Superalloys} -- Ni--Re turbine blades for jet engines (creep resistance at $>1000\,^{\circ}$C).
+\item \textbf{Catalysis} -- Re/Pt reforming catalysts in petroleum refining.
+\item \textbf{Radiopharmacy} -- ${}^{186}$Re and ${}^{188}$Re for targeted $\beta$-radiotherapy.
+\item \textbf{Geochronology} -- Re--Os dating of mantle-derived rocks and ore deposits.
+\end{itemize}
+
+\newpage
+% ─────────────────────────────────────────────────────────────────────
+%  4.  DUBNIUM
+% ─────────────────────────────────────────────────────────────────────
+\section{Dubnium (\textit{Z}\,=\,105)}
+
+\subsection{Context: A Synthetic Superheavy Element}
+
+Dubnium is a \textbf{synthetic}, \textbf{highly radioactive} transactinide element in \textbf{Group\,5}, \textbf{Period\,7}. No macroscopic sample has ever been prepared; all knowledge comes from single-atom-at-a-time experiments and relativistic quantum-chemical calculations. Properties labelled ``predicted'' below have \emph{not} been experimentally confirmed.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Property} & \textbf{Value / Status} \\
+\midrule
+Atomic number & 105 \\
+Symbol & Db \\
+Group / Period / Block & 5 / 7 / d \\
+Occurrence & Synthetic only \\
+State at STP & \textit{Predicted}: solid \\
+Stable isotopes & None \\
+Longest-lived isotope & ${}^{268}$Db ($t_{1/2} \approx 16$\,h, SF/$\alpha$) \\
+Other key isotopes & ${}^{262}$Db ($t_{1/2}=34$\,s); ${}^{263}$Db ($t_{1/2}=27$\,s) \\
+Melting point & \textit{Predicted}: $\sim$2400--2600$\,^{\circ}$C \\
+Boiling point & \textit{Predicted}: $\sim$5000--5400$\,^{\circ}$C \\
+Atomic radius & \textit{Predicted}: $\sim\SI{139}{pm}$ (relativistic DFT) \\
+1st ionisation energy & \textit{Predicted}: $\sim\SI{6.9}{eV}$ \\
+Electronic configuration & [Rn]\,$5f^{14}\,6d^{3}\,7s^{2}$ \\
+Ground-state term (pred.) & ${}^{4}F_{3/2}$ \\
+Expected oxidation states & $+5$ (dominant), $+3,\;+4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Discovery and Naming Controversy}
+
+Dubnium was first synthesised in \textbf{1968--1970} independently by two groups:
+\begin{enumerate}[noitemsep]
+\item \textbf{JINR, Dubna} (G.\,N.\,Flerov \textit{et al.}): ${}^{243}\text{Am} + {}^{22}\text{Ne} \rightarrow {}^{261}\text{Db} + 4n$
+\item \textbf{LBNL, Berkeley} (A.\,Ghiorso \textit{et al.}): ${}^{249}\text{Cf} + {}^{15}\text{N} \rightarrow {}^{260}\text{Db} + 4n$
+\end{enumerate}
+A protracted naming dispute (``Transfermium Wars'') followed. IUPAC adopted the name \textbf{Dubnium} in 1997, honouring the city of Dubna.
+
+% ── Synthesis diagram ──
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth, node distance=1.5cm,
+    box/.style={draw, rounded corners, minimum height=0.8cm, minimum width=2cm, align=center, font=\footnotesize}]
+  \node[box, fill=blue!10] (target) {${}^{249}$Cf \\ (target)};
+  \node[box, fill=red!10, right=1.5cm of target] (beam) {${}^{15}$N \\ (beam)};
+  \node[box, fill=green!10, right=2cm of beam] (cn) {${}^{264}$Db$^{*}$ \\ (compound \\ nucleus)};
+  \node[box, fill=orange!10, right=2cm of cn] (product) {${}^{260}$Db \\ $+\,4n$};
+  \draw[->,thick] (target) -- (beam) node[midway,above]{\footnotesize fusion};
+  \draw[->,thick] (beam) -- (cn);
+  \draw[->,thick] (cn) -- (product) node[midway,above]{\footnotesize de-excitation};
+\end{tikzpicture}
+\caption{Schematic of one synthesis route for dubnium (Berkeley method).}
+\end{figure}
+
+\subsection{Relativistic Effects}
+
+In superheavy elements, inner-shell electrons travel at a significant fraction of $c$. The relativistic mass increase contracts the $7s$ orbital and expands the $6d$ orbitals. This has several consequences:
+\begin{itemize}[noitemsep]
+\item The $+5$ oxidation state may be \emph{less} stable relative to tantalum, because the contracted $7s^{2}$ pair resists ionisation (``inert-pair effect'').
+\item Predicted bond lengths in DbCl$_5$ are $\sim$5\,\% longer than TaCl$_5$ due to $6d$ expansion.
+\item Spin--orbit splitting of the $6d$ shell ($\sim\SI{2}{eV}$) profoundly alters the energy-level structure.
+\end{itemize}
+
+\subsection{Chemical Experiments}
+
+Gas-phase chromatography of DbCl$_5$ and DbBr$_5$ has been performed at JINR and GSI with single atoms, showing that dubnium behaves broadly as expected for a Group-5 element, but with some deviations attributable to relativistic effects. Its adsorption enthalpy on quartz is intermediate between NbCl$_5$ and TaCl$_5$.
+
+\subsection{Scientific Significance}
+
+Dubnium's importance lies not in applications but in testing the limits of the periodic law. Every experimentally measured property -- however imprecisely -- provides a benchmark for relativistic many-body theory (Dirac--Fock, coupled-cluster methods), validating the computational tools used to predict properties of even heavier, yet-to-be-synthesised elements.
+
+\newpage
+% =====================================================================
+% ██████  PART B  █████████████████████████████████████████████████████
+% =====================================================================
+\begin{center}
+{\Large \textbf{Part B -- Atomic Clocks}}
+\end{center}
+\vspace{0.3cm}
+
+\section{Atomic Clocks: Working Principle, Construction, Evolution, Types and Applications}
+
+\subsection{Introduction}
+
+An atomic clock is a device that uses the frequency of a specific quantum transition in an atom as its time-keeping reference. The need for such precision arises across modern science and technology: satellite navigation systems require synchronisation to the nanosecond, tests of general relativity demand clocks that can detect gravitational time dilation over a height difference of centimetres, and the SI second itself is defined in terms of an atomic transition frequency.
+
+\subsection{Fundamental Physical Principle}
+
+Every atom of a given isotope possesses \emph{identical} energy levels. When an atom transitions between two levels $|i\rangle$ and $|j\rangle$ separated by energy $\Delta E$, a photon of precise frequency $\nu$ is emitted or absorbed:
+\begin{equation}
+\Delta E = E_j - E_i = h\,\nu
+\label{eq:planck}
+\end{equation}
+where $h = 6.626 \times 10^{-34}\;\text{J\,s}$ is Planck's constant. Because $\Delta E$ is determined by the atom's internal Hamiltonian, $\nu$ is extraordinarily reproducible -- identical for every atom of that species, everywhere in the universe (in the same inertial frame). This universality is what makes atomic transitions superior to any macroscopic oscillator.
+
+\subsection{Why Atomic Frequencies Are Stable}
+
+The quality factor of an oscillator is $Q = \nu / \Delta\nu$, where $\Delta\nu$ is the linewidth. For the caesium-133 ground-state hyperfine transition ($\nu_{\text{Cs}} = \SI{9192631770}{Hz}$), the natural linewidth is $\sim\SI{1}{Hz}$, giving $Q \sim 10^{10}$. Optical transitions (e.g.\ ${}^{87}$Sr at $\SI{429}{THz}$) achieve $Q > 10^{17}$ because the frequency is $\sim 10^{4}$ times higher while the linewidth can be sub-millihertz for doubly-forbidden transitions.
+
+\subsection{Construction of a Basic Atomic Clock}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth, node distance=0.5cm,
+    block/.style={draw, thick, rounded corners, minimum height=1.1cm, minimum width=2.8cm, align=center, font=\small, fill=blue!5}]
+  \node[block] (osc) {Local\\Oscillator\\(Quartz / Laser)};
+  \node[block, right=0.8cm of osc] (synth) {Frequency\\Synthesiser};
+  \node[block, right=0.8cm of synth] (cavity) {Microwave Cavity\\or Optical\\Interrogation};
+  \node[block, below=0.8cm of cavity] (atoms) {Atomic\\Sample\\(Cs, Rb, Sr\ldots)};
+  \node[block, left=0.8cm of atoms] (detect) {State\\Detector};
+  \node[block, left=0.8cm of detect] (servo) {Servo\\(Feedback\\Loop)};
+
+  \draw[->,thick] (osc) -- (synth);
+  \draw[->,thick] (synth) -- (cavity);
+  \draw[->,thick] (cavity) -- (atoms);
+  \draw[->,thick] (atoms) -- (detect);
+  \draw[->,thick] (detect) -- (servo);
+  \draw[->,thick] (servo) |- ([yshift=-0.4cm]servo.south) -| ([xshift=-0.3cm]osc.south) -- (osc);
+  
+  \node[above=0.15cm of osc, font=\footnotesize\itshape, text=deepblue] {generates $\nu_0$};
+  \node[above=0.15cm of cavity, font=\footnotesize\itshape, text=deepblue] {probes atoms};
+  \node[below=0.15cm of detect, font=\footnotesize\itshape, text=deepblue] {measures transition};
+  \node[below=0.15cm of servo, font=\footnotesize\itshape, text=deepblue] {corrects $\nu_0$};
+\end{tikzpicture}
+\caption{Block diagram of a generic atomic clock. The feedback loop locks the local oscillator to the atomic transition frequency.}
+\label{fig:clock_block}
+\end{figure}
+
+The components in Figure~\ref{fig:clock_block} operate as follows:
+
+\begin{enumerate}[noitemsep]
+\item \textbf{Local oscillator}: Generates a tuneable frequency $\nu_0$ close to the atomic transition $\nu_{\text{at}}$.
+\item \textbf{Frequency synthesiser}: Converts $\nu_0$ to the exact microwave or optical frequency needed.
+\item \textbf{Interrogation region}: Atoms interact with the radiation field; in microwave clocks this is a resonant cavity, in optical clocks it is a standing-wave laser field.
+\item \textbf{Atomic sample}: A vapour, a thermal beam, a laser-cooled fountain, a lattice, or a single trapped ion.
+\item \textbf{Detector}: Measures the fraction of atoms that underwent the transition (e.g.\ via fluorescence).
+\item \textbf{Servo loop}: Generates an error signal proportional to $\nu_0 - \nu_{\text{at}}$ and feeds it back to correct the oscillator.
+\end{enumerate}
+
+\subsection{Step-by-Step Working (Caesium Fountain)}
+
+% ── Fountain clock diagram ──
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth, scale=0.85, every node/.style={font=\small}]
+  % Vacuum chamber
+  \draw[thick, rounded corners] (-2,-0.5) rectangle (2,7.5);
+  \node[font=\footnotesize, rotate=90] at (-2.4,3.5) {vacuum chamber};
+  
+  % MOT region
+  \filldraw[fill=blue!10, draw=blue] (-1,0) rectangle (1,1);
+  \node at (0,0.5) {\footnotesize MOT + cooling};
+  
+  % Launch arrow
+  \draw[->,thick,red] (0,1) -- (0,3) node[midway,right]{\footnotesize launch};
+  
+  % Cavity
+  \filldraw[fill=orange!15, draw=orange!80!black] (-1.3,3) rectangle (1.3,3.8);
+  \node at (0,3.4) {\footnotesize $\mu$wave cavity};
+  
+  % Apex
+  \draw[dashed] (-1.5,6) -- (1.5,6) node[right]{\footnotesize apex};
+  
+  % Parabolic path
+  \draw[thick, blue!70, ->] (0.15,3.8) .. controls (0.3,5.8) and (0.3,5.8) .. (0.15,6);
+  \draw[thick, blue!70, ->] (-0.15,6) .. controls (-0.3,5.8) and (-0.3,5.8) .. (-0.15,3.8);
+  
+  % Detection
+  \filldraw[fill=green!10, draw=green!60!black] (-1,-1.5) rectangle (1,-0.8);
+  \node at (0,-1.15) {\footnotesize detection};
+  \draw[->,thick] (0,-0.5) -- (0,-0.8);
+  
+  % Labels
+  \node[right, font=\footnotesize] at (1.5,3.4) {Ramsey pulse 1 $\uparrow$};
+  \node[right, font=\footnotesize] at (1.5,3.0) {Ramsey pulse 2 $\downarrow$};
+\end{tikzpicture}
+\caption{Schematic of a caesium fountain clock: atoms are laser-cooled, launched upward, pass through the microwave cavity twice (Ramsey method), and are detected below.}
+\end{figure}
+
+\begin{enumerate}[noitemsep]
+\item $\sim 10^{7}$ Cs atoms are captured and laser-cooled to $\sim\SI{1}{\micro K}$ in a magneto-optical trap (MOT).
+\item The cloud is launched vertically at $\sim\SI{4}{m/s}$ by differential detuning of the cooling beams.
+\item On the way up, the atoms pass through a microwave cavity tuned near $\SI{9.192}{GHz}$, receiving the first Ramsey $\pi/2$ pulse.
+\item The atoms rise, decelerate under gravity, and fall back through the same cavity ($T \approx 0.5$\,s free evolution), receiving the second $\pi/2$ pulse.
+\item The transition probability $P(\nu)$ exhibits Ramsey fringes with a central fringe width $\Delta\nu \sim 1/(2T) \approx \SI{1}{Hz}$.
+\item Fluorescence detection below the cavity measures $P$; a servo locks the LO to the fringe centre.
+\end{enumerate}
+
+\subsection{Evolution of Atomic Clocks}
+
+% ── Timeline diagram ──
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth, scale=0.78]
+  % Timeline
+  \draw[->,very thick] (0,0) -- (15,0) node[right]{\footnotesize year};
+  
+  % Ticks
+  \foreach \x/\yr/\lab/\acc in {
+    1/1949/{Cs beam\\(Essen)}/{$10^{-10}$},
+    3.5/1955/{NPL Cs\\standard}/{$10^{-10}$},
+    5.5/1967/{SI second\\defined}/{---},
+    7.5/1980s/{H maser}/{$10^{-13}$},
+    9.5/1995/{Cs fountain\\(NIST)}/{$10^{-15}$},
+    12/2010s/{Optical\\lattice (Sr)}/{$10^{-18}$},
+    14/2020s/{Nuclear\\clock R\&D}/{$10^{-19}$?}
+  }{
+    \draw[thick] (\x,0.15) -- (\x,-0.15);
+    \node[below, font=\scriptsize, align=center] at (\x,-0.2) {\yr};
+    \node[above, font=\scriptsize, align=center, text width=1.6cm] at (\x,0.3) {\lab};
+    \node[below, font=\scriptsize, text=red] at (\x,-0.7) {\acc};
+  }
+  \node[below, font=\scriptsize, text=red] at (7.5, -1.1) {\footnotesize fractional uncertainty};
+\end{tikzpicture}
+\caption{Timeline of atomic clock development and approximate fractional frequency uncertainties achieved.}
+\end{figure}
+
+\subsection{Types and Comparison}
+
+\subsubsection{Caesium Beam and Fountain Clocks}
+The thermal caesium beam (Ramsey separated-oscillatory-field method) served as the primary standard for decades. Modern fountain clocks use laser cooling to extend the interaction time to $\sim\SI{1}{s}$, achieving systematic uncertainties below $2 \times 10^{-16}$.
+
+\subsubsection{Rubidium Vapour Clocks}
+Compact and inexpensive, rubidium clocks use the ${}^{87}$Rb $\SI{6.835}{GHz}$ hyperfine transition. Stability is $\sim 10^{-11}$ at 1\,s. These are the workhorses of GPS satellite payloads and telecommunications base stations.
+
+\subsubsection{Hydrogen Masers}
+The hydrogen maser operates on the $\SI{1.420}{GHz}$ hyperfine transition of atomic hydrogen. In the \emph{active} maser, stimulated emission sustains a self-oscillating signal with exceptional short-term stability ($\sigma_y(1\,\text{s}) < 10^{-13}$), making it ideal for VLBI and deep-space tracking.
+
+\subsubsection{Optical Lattice Clocks}
+
+Atoms (${}^{87}$Sr, ${}^{171}$Yb) are confined in an optical lattice at the ``magic wavelength'' where differential Stark shifts of the two clock levels cancel. Thousands of atoms are interrogated simultaneously, suppressing quantum projection noise. Current best performance: $\sigma_y \approx 2 \times 10^{-18}$.
+
+\subsubsection{Single-Ion Optical Clocks}
+A single ion (e.g.\ ${}^{27}$Al$^{+}$, ${}^{171}$Yb$^{+}$) is trapped and laser-cooled to the motional ground state. First-order Doppler and collisional shifts vanish. The Al$^{+}$ quantum-logic clock at NIST achieved $9.4 \times 10^{-19}$ total systematic uncertainty.
+
+\subsubsection{Microwave vs.\ Optical Clocks}
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \textbf{Frequency} & \textbf{Uncertainty} & \textbf{Key Limitation} \\
+\midrule
+Cs fountain & $\SI{9.2}{GHz}$ & $< 2 \times 10^{-16}$ & Black-body radiation shift \\
+H maser & $\SI{1.4}{GHz}$ & $< 10^{-15}$ (1\,s) & Cavity pulling \\
+Sr lattice & $\SI{429}{THz}$ & $\sim 2 \times 10^{-18}$ & BBR, lattice light shifts \\
+Al$^{+}$ ion & $\SI{1121}{THz}$ & $\sim 10^{-18}$ & Second-order Doppler \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The fundamental advantage of optical clocks is the $\sim 10^{5}$ times higher operating frequency, which divides down the fractional instability at the same linewidth.
+
+\subsection{Accuracy, Stability and Systematic Shifts}
+
+The dominant systematic effects are:
+\begin{itemize}[noitemsep]
+\item \textbf{Zeeman shift}: interaction with stray magnetic fields; minimised by $\mu$-metal shielding.
+\item \textbf{Stark / black-body radiation (BBR) shift}: DC and thermal electric fields shift energy levels.
+\item \textbf{Doppler shifts}: first-order (eliminated in fountains/traps); second-order (time dilation due to atomic motion).
+\item \textbf{Collisional shifts}: atom--atom interactions; negligible in single-ion clocks.
+\end{itemize}
+
+\subsection{Applications}
+
+\begin{enumerate}[noitemsep]
+\item \textbf{GNSS (GPS, Galileo, BeiDou)}: Each satellite carries Cs and/or Rb clocks; a $\SI{1}{ns}$ timing error produces a $\sim\SI{30}{cm}$ position error.
+\item \textbf{Telecommunications}: Synchronising 5G networks and packet-switched data.
+\item \textbf{Fundamental physics}: Constraining time variation of the fine-structure constant $\alpha$; testing Lorentz invariance and the equivalence principle.
+\item \textbf{Relativistic geodesy}: An optical clock at height $h$ ticks faster than one at sea level by $\Delta\nu/\nu = gh/c^{2}$; a $10^{-18}$ clock resolves $\Delta h \sim \SI{1}{cm}$.
+\item \textbf{Astronomy}: VLBI baseline calibration; pulsar timing arrays for gravitational-wave detection.
+\end{enumerate}
+
+\subsection{The SI Second and Its Possible Redefinition}
+
+Since 1967 the second has been defined as ``the duration of $9\,192\,631\,770$ periods of the radiation corresponding to the transition between the two hyperfine levels of the ground state of the caesium-133 atom'' (13th CGPM). With optical clocks now $\sim 100$ times more accurate than the best Cs fountain, the BIPM Consultative Committee for Time and Frequency (CCTF) is evaluating candidate optical transitions (${}^{87}$Sr, ${}^{171}$Yb, ${}^{27}$Al$^{+}$) for a future redefinition of the second, potentially by $\sim$2030.
+
+\subsection{Conclusion}
+
+Atomic clocks transform an immutable quantum-mechanical frequency into a macroscopic time signal, achieving fractional accuracies approaching $10^{-19}$. Their evolution -- from Essen's first caesium beam in 1955 to today's optical lattice and single-ion clocks -- epitomises the interplay between fundamental physics and precision metrology. As optical standards mature, they will redefine the second, enable centimetre-level relativistic geodesy, and sharpen our tests of nature's most fundamental symmetries.
+
+\newpage
+% =====================================================================
+%  REFERENCES
+% =====================================================================
+\section{References}
+
+\begin{enumerate}[label={[\arabic*]}, noitemsep, leftmargin=*]
+\item NIST Atomic Spectra Database (ver.~5.11), \url{https://physics.nist.gov/asd}. Kramida, A.\ \textit{et al.}, NIST, Gaithersburg, MD (2023).
+\item IUPAC, ``Atomic Weights of the Elements 2021,'' \textit{Pure Appl.\ Chem.}\ \textbf{94}, 573 (2022).
+\item Haynes, W.\,M.\ (ed.), \textit{CRC Handbook of Chemistry and Physics}, 97th ed., CRC Press (2016).
+\item Greenwood, N.\,N.\ \& Earnshaw, A., \textit{Chemistry of the Elements}, 2nd ed., Butterworth-Heinemann (1997).
+\item T\"urler, A.\ \& Pershina, V., ``Advances in the production and chemistry of the heaviest elements,'' \textit{Chem.\ Rev.}\ \textbf{113}, 1237 (2013).
+\item Pershina, V., ``Relativistic electronic structure studies on the heaviest elements,'' \textit{Radiochim.\ Acta}\ \textbf{99}, 459 (2011).
+\item Ludlow, A.\,D.\ \textit{et al.}, ``Optical atomic clocks,'' \textit{Rev.\ Mod.\ Phys.}\ \textbf{87}, 637 (2015).
+\item Riehle, F., \textit{Frequency Standards: Basics and Applications}, Wiley-VCH (2004).
+\item BIPM, \textit{The International System of Units (SI)}, 9th ed.\ (2019), \url{https://www.bipm.org/en/publications/si-brochure}.
+\item McGrew, W.\,F.\ \textit{et al.}, ``Atomic clock performance enabling geodesy below the centimetre level,'' \textit{Nature}\ \textbf{564}, 87 (2018).
+\item Brewer, S.\,M.\ \textit{et al.}, ``${}^{27}$Al$^{+}$ quantum-logic clock with a systematic uncertainty below $10^{-18}$,'' \textit{Phys.\ Rev.\ Lett.}\ \textbf{123}, 033201 (2019).
+\item Essen, L.\ \& Parry, J.\,V.\,L., ``An atomic standard of frequency and time interval,'' \textit{Nature}\ \textbf{176}, 280 (1955).
+\end{enumerate}
+
+\vspace{0.5cm}
+\section{Suggested Figures to Add}
+
+\begin{enumerate}[noitemsep]
+\item Periodic table with P, Rh, Re, Db highlighted (colour-coded: natural vs.\ synthetic).
+\item Crystal structures: white P ($P_4$), black P (layered), Rh/Re (FCC/HCP unit cells).
+\item Photograph or schematic of NIST-F2 caesium fountain clock.
+\item Ramsey fringe pattern (transition probability vs.\ detuning).
+\item Comparison bar chart: fractional uncertainty of clock types (log scale).
+\end{enumerate}
+
+\section{Facts to Verify Before Submission}
+
+\begin{itemize}[noitemsep]
+\item All melting/boiling points against CRC Handbook or NIST WebBook.
+\item Ionisation energies against NIST ASD (latest version).
+\item Isotope half-lives against NUBASE2020 evaluation.
+\item Spectral wavelengths against NIST ASD line tables.
+\item Db predicted properties against Pershina (2011) and T\"urler \& Pershina (2013).
+\item Clock uncertainties against most recent publications (Brewer \textit{et al.}\ 2019; McGrew \textit{et al.}\ 2018; Boulder group updates).
+\item SI second definition wording against BIPM SI Brochure, 9th ed.
+\end{itemize}
+
+\section{Numerical Values to Cross-Check}
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Quantity} & \textbf{Value used} & \textbf{Source to check} \\
+\midrule
+P melting point & $\SI{44.15}{\celsius}$ & CRC / NIST \\
+Rh melting point & $\SI{1963}{\celsius}$ & CRC / NIST \\
+Re boiling point & $\SI{5590}{\celsius}$ & CRC / NIST \\
+Db ${}^{268}$Db $t_{1/2}$ & $\approx 16$\,h & NUBASE2020 \\
+Cs hyperfine frequency & $\SI{9192631770}{Hz}$ & BIPM SI definition \\
+Sr clock uncertainty & $2 \times 10^{-18}$ & McGrew \textit{et al.}\ (2018) \\
+Al$^{+}$ clock uncertainty & $9.4 \times 10^{-19}$ & Brewer \textit{et al.}\ (2019) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

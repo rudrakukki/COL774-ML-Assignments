@@ -1,0 +1,125 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=1.25em}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{7pt}{4pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{COL774 -- Assignment 3.2}
+\fancyhead[R]{Latent Semantic Indexing}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{13pt}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Latent Semantic Indexing and Cross-Lingual Topic Modelling}\\[-1pt]
+{\normalsize Assignment 3.2 \quad | \quad Rudraditya Singh Negi (2025PHS7175) \quad | \quad Gautam Gupta (2025PHS7177)}\\[-1pt]
+{\small 1 November 2026}
+\end{center}
+\vspace{-3pt}
+
+\textbf{Summary.} This report describes the LSI analysis of a bilingual English-Hindi news collection and the cross-lingual model used in Part C. Parts A and B use a sparse TF-IDF matrix and rank-20 Truncated SVD. Part C uses shared bilingual features and non-negative matrix factorisation (NMF) to assign documents to ten common news themes.
+
+\section{Parts A and B: LSI with Truncated SVD}
+
+The training set contains 100,000 articles: 50,000 in English and 50,000 in Hindi. For each article, the stripped title and body are joined with one space, and newline and carriage-return characters are replaced by spaces. The Indic NLP tokenizer is selected according to the article language. Tokens are lowercased and retained when they have at least three characters, are not in the supplied stopword list, and contain at least one alphabetic character.
+
+The vocabulary is the lexicographically sorted set of retained terms. It contains 394,515 terms. Let $\mathrm{tf}_{ij}$ be the count of term $i$ in document $j$, and let $\mathrm{df}_i$ be the number of documents containing term $i$. The smoothed inverse-document frequency and the column-normalised TF-IDF matrix are
+\[
+\mathrm{idf}_i=\ln\!\left(\frac{1+N}{1+\mathrm{df}_i}\right)+1,
+\qquad
+M_{ij}=\frac{\mathrm{tf}_{ij}\,\mathrm{idf}_i}
+{\sqrt{\sum_r(\mathrm{tf}_{rj}\,\mathrm{idf}_r)^2}},
+\]
+with an all-zero column left unchanged. The matrix $M$ has shape $394{,}515\times100{,}000$ and is stored sparsely.
+
+We then compute a rank-20 approximation with \texttt{TruncatedSVD} using \texttt{random\_state=42}:
+\[
+M\approx UDV^T,\qquad
+U\in\mathbb{R}^{394515\times20},\quad
+D\in\mathbb{R}^{20},\quad
+V^T\in\mathbb{R}^{20\times100000}.
+\]
+The transformation returned by \texttt{fit\_transform} is divided column-wise by the singular values to obtain $U$. The outputs are saved as \texttt{U.npy}, \texttt{D.npy}, and \texttt{Vt.npy}. Part B ranks terms in each component by $|U_{ic}|$ and records the five largest component scores per document using $|V^T_{cj}|$; both rankings use stable sorting.
+
+\textbf{Numerical checks.} The reported maximum entrywise error in $V^TV-I_{20}$ is $6.99\times10^{-15}$. For $U$, the corresponding error in $U^TU-I_{20}$ is $5.21\times10^{-3}$, reflecting the approximate SVD computation. All 20 singular values are positive and in descending order; they range from approximately 30.17 to 11.43. The A/B checker reported that the generated outputs looked acceptable, and the saved arrays had the expected dimensions and no NaN values.
+
+\textbf{What the components show.} Several components are strongly language-specific: Hindi terms tend to appear together in some components, while English terms dominate others. This is expected for a bag-of-words representation because words in the two scripts generally do not match directly. Also, a component is a signed direction. Ranking terms by absolute loading can therefore place terms from its positive and negative sides in the same list. A mixed top-word list does not necessarily mean that the component represents one coherent topic.
+
+\newpage
+\section{Part C: Cross-Lingual Topic Modelling}
+
+The aim of Part C is to give English and Hindi articles about the same subject a common topic representation. A direct bilingual bag-of-words model has limited cross-language overlap, so the implementation introduces a curated bilingual pivot lexicon for ten themes: Politics, Business, Sports, Entertainment, Health, Technology, Education, Crime, World, and Environment.
+
+Each article is converted into three kinds of features:
+\begin{itemize}
+  \item \textbf{Shared pivots:} English and Hindi equivalents are mapped to the same concept feature.
+  \item \textbf{Category anchors:} A category feature is added when a mapped concept from that category appears.
+  \item \textbf{Language-specific residuals:} The 500 most frequent non-pivot terms per language are retained separately, so the original languages remain distinguishable where useful.
+\end{itemize}
+
+A joint TF-IDF matrix is built from these feature documents. Anchor columns are multiplied by 2.5, pivot columns by 1.0, and residual columns by 0.25. NMF with ten components is then fitted on the training matrix:
+\[
+\min_{W\geq0,\,H\geq0}\;\frac{1}{2}\|X^*-WH\|_F^2,
+\]
+where $X^*$ is the weighted TF-IDF matrix. The model uses NNDSVDa initialisation, coordinate descent, and a fixed random seed of 42. To give the ten components consistent category indices, the Hungarian algorithm matches component anchor weights to the ten category anchors. For test documents, the fitted vectoriser and NMF model are kept fixed; the code uses \texttt{transform} rather than fitting again.
+
+\subsection{Topic output}
+The ten output rows are aligned with the categories above. Representative terms in the resulting topic lists include:
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Theme} & \textbf{Representative terms}\\
+\midrule
+Politics & government, minister, election, parliament, party\\
+Business & company, economy, bank, market, investment\\
+Sports & team, match, cricket, player, tournament\\
+Entertainment & film, music, actor, song, award\\
+Health & hospital, doctor, disease, treatment, vaccine\\
+Technology & internet, computer, data, science, satellite\\
+Education & school, university, student, course, exam\\
+Crime & police, investigation, arrest, trial, fraud\\
+World & international, army, border, conflict, diplomacy\\
+Environment & climate, weather, flood, pollution, wildlife\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The reported test output contains 20,000 rows, one for each test article, with an article ID and its three highest-ranked topic indices. The topic lists should be interpreted in light of the anchor design: the model is guided by bilingual concepts and category indicators, rather than being fully unsupervised.
+
+\section{Execution and closing remarks}
+
+Both scripts were run locally on an Apple M2 MacBook Air with 16 GB unified memory. The measured wall-clock times and peak resident memory were:
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Program} & \textbf{Time} & \textbf{Peak RAM}\\
+\midrule
+Parts A and B & 88.37 s & 2.08 GiB\\
+Part C & 97.48 s & 0.54 GiB\\
+\bottomrule
+\end{tabular}
+\end{center}
+These local measurements are below the stated time limits of 300 seconds for Parts A/B and 1,200 seconds for Part C. They are not Kaggle CPU benchmark measurements, so Kaggle execution time has not been established by these results.
+
+Overall, the SVD analysis provides a compact representation of the bilingual corpus, but ordinary lexical features do not directly connect many English and Hindi terms. The pivot-and-anchor representation in Part C supplies that connection and allows a single NMF model to assign both languages to the same ten topic categories. The approach is interpretable and computationally light, with the important qualification that its topic structure is guided by the hand-built bilingual lexicon.
+
+\end{document}
